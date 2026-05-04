@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Estado reserva | Biblioteca Altamira{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h4 mb-0">Cambiar estado de reserva</h1>
+    <div class="text-muted">Reserva #{{ reserva.id }} (actual: {{ reserva.estado }})</div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="{% url 'core:reservas_activas' %}">Volver</a>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-3">Usuario</dt>
+      <dd class="col-sm-9">{{ reserva.usuario.codigo }} - {{ reserva.usuario.nombre }}</dd>
+
+      <dt class="col-sm-3">Título</dt>
+      <dd class="col-sm-9">{{ reserva.titulo.codigo }} - {{ reserva.titulo.nombre }}</dd>
+
+      <dt class="col-sm-3">Creada</dt>
+      <dd class="col-sm-9">{{ reserva.created_at }}</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="{{ form.estado.id_for_label }}">Acción</label>
+          {{ form.estado }}
+          {% if form.estado.errors %}<div class="text-danger small">{{ form.estado.errors }}</div>{% endif %}
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Guardar</button>
+        <a class="btn btn-outline-secondary" href="{% url 'core:reservas_activas' %}">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

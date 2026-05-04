@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Informe préstamos por período | Biblioteca Altamira{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h4 mb-0">Informe: Préstamos por período</h1>
+    <div class="text-muted">Filtro por fecha de inicio</div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="{% url 'core:dashboard' %}">Volver</a>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <form method="get" class="row g-3 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label" for="{{ form.desde.id_for_label }}">Desde</label>
+        {{ form.desde }}
+        {% if form.desde.errors %}<div class="text-danger small">{{ form.desde.errors }}</div>{% endif %}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="{{ form.hasta.id_for_label }}">Hasta</label>
+        {{ form.hasta }}
+        {% if form.hasta.errors %}<div class="text-danger small">{{ form.hasta.errors }}</div>{% endif %}
+      </div>
+      <div class="col-md-4 d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Aplicar</button>
+        <a class="btn btn-outline-secondary" href="{% url 'core:informe_prestamos_periodo' %}">Reset</a>
+      </div>
+
+      {% if form.non_field_errors %}
+        <div class="col-12">
+          <div class="alert alert-danger mb-0">{{ form.non_field_errors }}</div>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+</div>
+
+<div class="alert alert-info">
+  Mostrando préstamos con <strong>fecha inicio</strong> entre <strong>{{ desde }}</strong> y <strong>{{ hasta }}</strong>.
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="text-muted">Total préstamos</div>
+        <div class="h3 mb-0">{{ resumen.total }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="text-muted">Activos</div>
+        <div class="h3 mb-0">{{ resumen.activos }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="text-muted">Cerrados</div>
+        <div class="h3 mb-0">{{ resumen.cerrados }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h6">Top usuarios (por nº préstamos)</h2>
+        <ul class="mb-0">
+          {% for u in top_usuarios %}
+            <li>{{ u.usuario__codigo }} - {{ u.usuario__nombre }} ({{ u.total }})</li>
+          {% empty %}
+            <li class="text-muted">Sin datos.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h6">Top títulos (por nº préstamos)</h2>
+        <ul class="mb-0">
+          {% for t in top_titulos %}
+            <li>{{ t.ejemplar__titulo__codigo }} - {{ t.ejemplar__titulo__nombre }} ({{ t.total }})</li>
+          {% empty %}
+            <li class="text-muted">Sin datos.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-striped table-hover mb-0 align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Inicio</th>
+          <th>Ejemplar</th>
+          <th>Título</th>
+          <th>Usuario</th>
+          <th>Prevista devolución</th>
+          <th>Devolución</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in prestamos %}
+          <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.fecha_inicio }}</td>
+            <td>{{ p.ejemplar.codigo }}</td>
+            <td>{{ p.ejemplar.titulo.nombre }}</td>
+            <td>{{ p.usuario.codigo }} - {{ p.usuario.nombre }}</td>
+            <td>{{ p.fecha_prevista_devolucion }}</td>
+            <td>{{ p.fecha_devolucion|default:"—" }}</td>
+            <td>
+              {% if p.fecha_devolucion %}
+                <span class="badge text-bg-secondary">CERRADO</span>
+              {% else %}
+                <span class="badge text-bg-success">ACTIVO</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="8" class="text-muted">No hay préstamos en el período seleccionado.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar devolución | Biblioteca Altamira{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h4 mb-0">Registrar devolución</h1>
+    <div class="text-muted">MVP</div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="{% url 'core:prestamos_activos' %}">Ver préstamos activos</a>
+    <a class="btn btn-outline-secondary" href="{% url 'core:dashboard' %}">Volver</a>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="row g-3">
+        <div class="col-md-8">
+          <label class="form-label" for="{{ form.ejemplar.id_for_label }}">Ejemplar</label>
+          {{ form.ejemplar }}
+          {% if form.ejemplar.errors %}<div class="text-danger small">{{ form.ejemplar.errors }}</div>{% endif %}
+          <div class="form-text">Solo se puede devolver si existe un préstamo activo.</div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label" for="{{ form.fecha_devolucion.id_for_label }}">Fecha devolución</label>
+          {{ form.fecha_devolucion }}
+          {% if form.fecha_devolucion.errors %}<div class="text-danger small">{{ form.fecha_devolucion.errors }}</div>{% endif %}
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Registrar devolución</button>
+        <a class="btn btn-outline-secondary" href="{% url 'core:prestamos_activos' %}">Volver a activos</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

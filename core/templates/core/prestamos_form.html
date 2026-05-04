@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo préstamo | Biblioteca Altamira{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h4 mb-0">Registrar préstamo</h1>
+    <div class="text-muted">MVP</div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="{% url 'core:prestamos_activos' %}">Ver préstamos activos</a>
+    <a class="btn btn-outline-secondary" href="{% url 'core:dashboard' %}">Volver</a>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="{{ form.usuario.id_for_label }}">Usuario</label>
+          {{ form.usuario }}
+          {% if form.usuario.errors %}<div class="text-danger small">{{ form.usuario.errors }}</div>{% endif %}
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label" for="{{ form.ejemplar.id_for_label }}">Ejemplar (solo disponibles)</label>
+          {{ form.ejemplar }}
+          {% if form.ejemplar.errors %}<div class="text-danger small">{{ form.ejemplar.errors }}</div>{% endif %}
+          <div class="form-text">La lista excluye ejemplares con préstamo activo.</div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label" for="{{ form.fecha_inicio.id_for_label }}">Fecha inicio</label>
+          {{ form.fecha_inicio }}
+          {% if form.fecha_inicio.errors %}<div class="text-danger small">{{ form.fecha_inicio.errors }}</div>{% endif %}
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label" for="{{ form.fecha_prevista_devolucion.id_for_label }}">Fecha prevista devolución</label>
+          {{ form.fecha_prevista_devolucion }}
+          {% if form.fecha_prevista_devolucion.errors %}<div class="text-danger small">{{ form.fecha_prevista_devolucion.errors }}</div>{% endif %}
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Registrar</button>
+        <a class="btn btn-outline-secondary" href="{% url 'core:prestamos_activos' %}">Ir a activos</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

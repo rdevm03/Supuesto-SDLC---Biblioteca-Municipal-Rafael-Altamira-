@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Usuario {{ usuario.codigo }} | Biblioteca Altamira{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h4 mb-0">Usuario: {{ usuario.codigo }}</h1>
+    <div class="text-muted">{{ usuario.nombre }}</div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-primary" href="{% url 'core:usuarios_update' usuario.pk %}">Editar</a>
+    <a class="btn btn-outline-secondary" href="{% url 'core:usuarios_list' %}">Volver al listado</a>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-3">Código</dt>
+      <dd class="col-sm-9">{{ usuario.codigo }}</dd>
+
+      <dt class="col-sm-3">Nombre</dt>
+      <dd class="col-sm-9">{{ usuario.nombre }}</dd>
+
+      <dt class="col-sm-3">Tipo</dt>
+      <dd class="col-sm-9">{{ usuario.tipo }}</dd>
+
+      <dt class="col-sm-3">Contacto</dt>
+      <dd class="col-sm-9">{{ usuario.contacto }}</dd>
+
+      <dt class="col-sm-3">Estado</dt>
+      <dd class="col-sm-9">
+        {% if usuario.estado == "ACTIVO" %}
+          <span class="badge bg-success">ACTIVO</span>
+        {% else %}
+          <span class="badge bg-secondary">INACTIVO</span>
+        {% endif %}
+      </dd>
+
+      <dt class="col-sm-3">Creado</dt>
+      <dd class="col-sm-9">{{ usuario.created_at }}</dd>
+
+      <dt class="col-sm-3">Actualizado</dt>
+      <dd class="col-sm-9">{{ usuario.updated_at }}</dd>
+    </dl>
+  </div>
+</div>
+{% endblock %}

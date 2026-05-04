@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Biblioteca Altamira{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+  <div class="col-12">
+    <div class="p-4 bg-white rounded shadow-sm">
+      <h1 class="h3 mb-2">Dashboard (MVP)</h1>
+      <p class="mb-0 text-muted">
+        Interfaz interna. Accesos directos para demo del flujo básico.
+      </p>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6">Usuarios</h2>
+        <p class="text-muted small mb-3">Alta/edición de lectores.</p>
+        <a class="btn btn-primary w-100" href="{% url 'core:usuarios_list' %}">Ir a usuarios</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6">Catálogo</h2>
+        <p class="text-muted small mb-3">Títulos y ejemplares.</p>
+        <a class="btn btn-primary w-100" href="{% url 'core:titulos_list' %}">Ir a catálogo</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6">Préstamos</h2>
+        <p class="text-muted small mb-3">Alta de préstamo y listado de activos.</p>
+        <div class="d-grid gap-2">
+          <a class="btn btn-primary" href="{% url 'core:prestamos_create' %}">Nuevo préstamo</a>
+          <a class="btn btn-outline-primary" href="{% url 'core:prestamos_activos' %}">Ver activos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6">Devoluciones</h2>
+        <p class="text-muted small mb-3">Cerrar préstamos activos.</p>
+        <a class="btn btn-primary w-100" href="{% url 'core:devoluciones_create' %}">Registrar devolución</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6">Reservas</h2>
+        <p class="text-muted small mb-3">Reservas por título (MVP extra).</p>
+        <div class="d-grid gap-2">
+          <a class="btn btn-primary" href="{% url 'core:reservas_create' %}">Nueva reserva</a>
+          <a class="btn btn-outline-primary" href="{% url 'core:reservas_activas' %}">Ver activas</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h2 class="h6">Informes</h2>
+        <p class="text-muted small mb-3">Informe básico de préstamos por período.</p>
+        <a class="btn btn-primary w-100" href="{% url 'core:informe_prestamos_periodo' %}">Ver informe</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-body d-flex flex-wrap gap-2">
+        <a class="btn btn-outline-secondary" href="{% url 'admin:index' %}">Admin Django</a>
+        <a class="btn btn-outline-secondary" href="{% url 'core:solo_admin_demo' %}">Solo-admin demo</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
